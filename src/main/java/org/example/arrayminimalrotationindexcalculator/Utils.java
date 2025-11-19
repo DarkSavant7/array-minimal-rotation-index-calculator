@@ -76,31 +76,6 @@ public class Utils {
 
   // Compute the minimal rotation index using Booth’s algorithm over unsigned bytes (0..255).
   public static int expectedMinRotationIndex(byte[] s) {
-//    int n = s.length;
-//    if (n == 0) {
-//      return 0;
-//    }
-//    int i = 0, j = 1, k = 0;
-//    while (i < n && j < n && k < n) {
-//      int a = s[(i + k) % n] & 0xFF;
-//      int b = s[(j + k) % n] & 0xFF;
-//      if (a == b) {
-//        k++;
-//      } else if (a > b) {
-//        i = i + k + 1;
-//        if (i == j) {
-//          i++;
-//        }
-//        k = 0;
-//      } else {
-//        j = j + k + 1;
-//        if (i == j) {
-//          j++;
-//        }
-//        k = 0;
-//      }
-//    }
-//    return Math.min(i, j);
     return SlowNaiveRotator.minRotationIndex(s);
   }
 

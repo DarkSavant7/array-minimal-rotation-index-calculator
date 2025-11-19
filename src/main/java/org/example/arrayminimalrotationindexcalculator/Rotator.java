@@ -13,7 +13,7 @@ public class Rotator {
     out.flush();
   }
 
-  static int minimalRotation() throws IOException {
+  public static int minimalRotation() throws IOException {
     //~~1mb buf I think ok
     FastInput in = new FastInput(System.in, 1 << 20);
 
@@ -26,8 +26,6 @@ public class Rotator {
     byte[] s = new byte[n];
 
     // Read exactly n data bytes (0..255), ignoring any ASCII whitespace separators.
-    // If the input uses the "no whitespace at all" variant, this loop just copies those bytes.
-    // If the input uses "arbitrary whitespace separators", we skip them and keep only the data bytes.
     for (int idx = 0; idx < n; idx++) {
       int c = in.readNonSpaceByte();
       if (c == -1) {
@@ -46,7 +44,7 @@ public class Rotator {
    * @param inputString
    * @return minimal rotation index
    */
-  static int minimalRotation(byte[] inputString) {
+  public static int minimalRotation(byte[] inputString) {
     int inputLength = inputString.length;
     if (inputLength == 0) {
       return 0;

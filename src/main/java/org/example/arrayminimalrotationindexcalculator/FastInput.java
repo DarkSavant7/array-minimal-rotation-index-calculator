@@ -85,7 +85,6 @@ public class FastInput {
     return buffer[pointer++] & MAX_BYTE_VALUE;
   }
 
-  // ASCII whitespace: space(32), tab(9), LF(10), CR(13), FF(12), VT(11)
   private boolean isSpace(int nextByte) {
     return nextByte == 32 || (nextByte >= 9 && nextByte <= 13);
   }
